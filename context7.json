@@ -1,0 +1,41 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "SwiftDemangle",
+  "description": "Pure Swift library with zero external dependencies for demangling Swift symbols, inspecting demangled syntax trees (Node), classifying symbol kinds, and resolving nominal type owners (synced with Swift 6.4.2 demangler, hardened in 6.4.3).",
+  "folders": [],
+  "excludeFolders": [
+    "Tests",
+    "Tests/**",
+    ".build",
+    ".swiftpm",
+    ".github",
+    ".claude",
+    "build",
+    "Binary",
+    "DerivedData",
+    "SwiftDemangle.xcframework"
+  ],
+  "excludeFiles": [
+    "LICENSE",
+    "LICENSE.txt",
+    "Package.swift",
+    "Package.resolved",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "Diff.md",
+    "xcframework.sh",
+    "manglings.txt",
+    "simplified-manglings.txt",
+    "manglings-with-clang-types.txt",
+    "experimental-manglings.txt"
+  ],
+  "rules": [
+    "Import SwiftDemangle from the dynamic SwiftDemangle library product (zero dependencies; requires Swift 6.0+, macOS 14+, iOS 16+).",
+    "Use String.demangled for default demangling (returns original string unchanged on failure) or try string.demangling(_:) with DemangleOptions (.defaultOptions, .simplifiedOptions, or custom OptionSet flags).",
+    "Do not call demangling(_:printDebugInformation:); it is deprecated and the Bool parameter has no effect. Use demangling(_:) instead.",
+    "Use String.node (Node?) for read-only AST traversal via kind, children, text, and index; use String.symbolKind (Node.Kind?) to unwrap Global/Type wrappers and inspect the semantic kind.",
+    "Use String.nominalOwner (Node?) to find the innermost owning nominal type (.Class, .Structure, .Enum, .Protocol, .OtherNominalType); it returns nil for module-level declarations and unsupported wrappers like witness or reabstraction thunks.",
+    "SwiftDemangle uses Swift 6 strict concurrency: DemangleOptions and Node.Kind are Sendable, but Node is a non-Sendable final class; extract value types (String, Node.Kind, UInt64) before crossing concurrency boundaries.",
+    "Malformed input or trees deeper than 256 levels (64 for legacy _T) return unchanged (node returns nil) without trapping; strings starting with s or S without $ are demangled only when the leading token is a valid symbol."
+  ]
+}

@@ -1,0 +1,27 @@
+# SwiftDemangle
+
+> Pure Swift symbol demangling library with zero external dependencies, following the Swift 6.4.2 demangler (hardened for malformed and untrusted input in 6.4.3). Requires Swift 6.0+, macOS 14+, or iOS 16+.
+
+`SwiftDemangle` provides `String` extensions (`demangled`, `demangling(_:)`, `node`, `nominalOwner`, `symbolKind`), configurable `DemangleOptions`, and read-only `Node` syntax-tree inspection for modern (`$s`, `_$s`, `$S`, `_$S`, `_T0`, `$e`, `_$e`, `@__swiftmacro_`) and legacy (`_T`) Swift manglings. `DemangleOptions` and `Node.Kind` conform to `Sendable`; `Node` is a non-`Sendable` final class.
+
+## Docs
+
+- [AI Reference](docs/ai-reference.md): Complete verified API reference, `DemangleOptions` flags, `Node` traversal, `nominalOwner` / `symbolKind` semantics, Swift 6 concurrency notes, and hardening limits.
+- [README](README.md): Release highlights (6.4.3 / 6.4.2), installation, usage examples, and XCFramework build command.
+- [Agent Skill](skills/swiftdemangle/SKILL.md): Concise agent skill instructions and quick recipes for using `SwiftDemangle`.
+
+## Core Source Files
+
+- [String+Demangling.swift](Sources/SwiftDemangle/Demangler/String+Demangling.swift): Public `String` API (`demangled`, `demangling(_:)`, `node`, `nominalOwner`, `symbolKind`).
+- [DemangleOptions.swift](Sources/SwiftDemangle/Demangler/DemangleOptions.swift): `DemangleOptions` (`OptionSet`, `Sendable`) presets and flags.
+- [Node.swift](Sources/SwiftDemangle/Node/Node.swift): Public `Node` class (`kind`, `children`, `text`, `index`) and depth limit (`maxDepth = 256`).
+- [Node+Kind.swift](Sources/SwiftDemangle/Node/Node+Kind.swift): `Node.Kind` enum (`Sendable`, `in(_:)` helper).
+- [Node+NominalOwner.swift](Sources/SwiftDemangle/Node/Node+NominalOwner.swift): `nominalOwner` traversal rules and supported wrapper kinds.
+- [Node+TypeClassification.swift](Sources/SwiftDemangle/Node/Node+TypeClassification.swift): `extractSymbolKind()` unwrapping logic for `String.symbolKind`.
+- [SwiftDemangleError.swift](Sources/SwiftDemangle/Error/SwiftDemangleError.swift): Public `SwiftDemangleError` enum.
+
+## Optional
+
+- [Package.swift](Package.swift): SwiftPM manifest (Swift 6.0, `.macOS(.v14)`, `.iOS(.v16)`, dynamic `SwiftDemangle` library product).
+- [AGENTS.md](AGENTS.md): Concise contributor instructions, build/test commands, and test fixture rules.
+- [Diff.md](Diff.md): Tracked `Node.Kind` additions and differences relative to upstream Swift releases.
