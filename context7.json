@@ -1,5 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/oozoofrog/swiftdemangle",
+  "public_key": "pk_BAsNWGfvnx5marATUDX4J",
   "projectTitle": "SwiftDemangle",
   "description": "Pure Swift library with zero external dependencies for demangling Swift symbols, inspecting demangled syntax trees (Node), classifying symbol kinds, and resolving nominal type owners (synced with Swift 6.4.2 demangler, hardened in 6.4.3).",
   "folders": [],
